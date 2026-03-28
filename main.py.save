@@ -1,0 +1,29 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.environ.get("GEMINI_API_KEY")
+
+from google import genai
+
+client = genai.Client(api_key=api_key)
+
+def main():
+    print("Hello from my-ai-project!")
+    if api_key == None:
+        raise RuntimeError("Get API key")
+
+    response = client.models.generate_content(
+    model='gemini-2.5-flash', contents="Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+)
+
+    if usage_metadata == None:
+        raise RuntimeError("No data")
+    print("Prompt tokens: X")
+    print("Response tokens: Y")
+
+
+    print(response.text)
+
+if __name__ == "__main__":
+    main()
